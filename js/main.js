@@ -1,73 +1,66 @@
-// Получаем модальное окно по id.
-const orderDialog = document.getElementById('order-dialog');
-
-// Получаем все кнопки заказа в карточках товаров.
-const orderButtons = document.querySelectorAll('.product-card__button');
-
-// Получаем кнопку закрытия модального окна.
-const closeDialogButton = document.getElementById('close-order-dialog');
-
-// Получаем скрытое поле, в которое будет записан выбранный товар.
-const selectedProductInput = document.getElementById('selected-product');
-
-// Перебираем все кнопки «Заказать».
-orderButtons.forEach((button) => {
-  button.addEventListener('click', () => {
-    // Получаем название товара из data-атрибута.
-    const productName = button.dataset.product;
-
-    // Записываем название товара в скрытое поле формы.
-    selectedProductInput.value = productName;
-
-    // Открываем модальное окно.
-    orderDialog.showModal();
-  });
-});
-
-// Закрываем модальное окно по кнопке «Закрыть».
-closeDialogButton.addEventListener('click', () => {
-  orderDialog.close();
-});
-// Получаем форму заявки.
-const orderForm = document.getElementById('order-form');
-
-// Получаем сообщение об успешной отправке.
-const successMessage = document.getElementById('success-message');
-
-// Обрабатываем отправку формы.
-orderForm.addEventListener('submit', (event) => {
-  // Отменяем стандартную отправку формы,
-  // потому что backend пока не подключён.
-  event.preventDefault();
-
-  // Сбрасываем предыдущие признаки ошибок.
-  const formElements = Array.from(orderForm.elements);
-
-  formElements.forEach((element) => {
-    if (element.willValidate) {
-      element.removeAttribute('aria-invalid');
-    }
-  });
-
-  // Проверяем встроенные HTML-ограничения формы.
-  if (!orderForm.checkValidity()) {
-    formElements.forEach((element) => {
-      if (element.willValidate && !element.checkValidity()) {
-        element.setAttribute('aria-invalid', 'true');
-      }
-    });
-
-    // Показываем стандартные сообщения браузера.
-    orderForm.reportValidity();
+(() => {
+  if (!window.ShopData || !window.ShopUtils) {
     return;
   }
 
-  // Показываем сообщение об успешной отправке.
-  successMessage.hidden = false;
+  const { products, categoryImages, categoryNames } = window.ShopData;
+  const { formatPrice, calculateFinalPrice } = window.ShopUtils;
+  const startingPrice = document.querySelector('[data-starting-price]');
+  const assortmentSize = document.querySelector('[data-assortment-size]');
+  const spotlightLink = document.querySelector('[data-spotlight-link]');
+  const spotlightImage = document.querySelector('[data-spotlight-image]');
+  const spotlightTitle = document.querySelector('[data-spotlight-title]');
+  const spotlightPrice = document.querySelector('[data-spotlight-price]');
+  const categoryButtons = document.querySelectorAll('[data-spotlight-category]');
 
-  // Очищаем форму.
-  orderForm.reset();
+  if (startingPrice && products.length > 0) {
+    const cheapestProduct = products.reduce((cheapest, product) => {
+      const currentPrice = calculateFinalPrice(product.price, product.discountPercent);
+      const cheapestPrice = calculateFinalPrice(cheapest.price, cheapest.discountPercent);
+      return currentPrice < cheapestPrice ? product : cheapest;
+    });
+    startingPrice.textContent = formatPrice(
+      calculateFinalPrice(cheapestProduct.price, cheapestProduct.discountPercent)
+    );
+  }
 
-  // Закрываем модальное окно.
-  orderDialog.close();
-});
+  if (assortmentSize) {
+    assortmentSize.textContent = `${products.length} моделей в ${Object.keys(categoryNames).length} категориях`;
+  }
+
+  function showCategory(category) {
+    const categoryProducts = products.filter((product) => product.category === category);
+    const imagePath = categoryImages[category];
+
+    if (!categoryNames[category] || !imagePath || categoryProducts.length === 0) {
+      return;
+    }
+
+    const categoryMinimum = categoryProducts.reduce((minimum, product) => {
+      const currentPrice = calculateFinalPrice(product.price, product.discountPercent);
+      return Math.min(minimum, currentPrice);
+    }, Infinity);
+
+    if (spotlightLink) {
+      spotlightLink.href = `catalog.html?category=${encodeURIComponent(category)}`;
+    }
+    if (spotlightImage) {
+      spotlightImage.src = imagePath;
+      spotlightImage.alt = `${categoryNames[category]} для работы и отдыха`;
+    }
+    if (spotlightTitle) {
+      spotlightTitle.textContent = categoryNames[category];
+    }
+    if (spotlightPrice) {
+      spotlightPrice.textContent = `Цены от ${formatPrice(categoryMinimum)}`;
+    }
+
+    categoryButtons.forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.spotlightCategory === category));
+    });
+  }
+
+  categoryButtons.forEach((button) => {
+    button.addEventListener('click', () => showCategory(button.dataset.spotlightCategory));
+  });
+})();
