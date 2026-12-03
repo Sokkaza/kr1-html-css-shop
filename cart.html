@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Корзина учебного интернет-магазина.">
+  <title>Корзина — ShopProject</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html">ShopProject</a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="product.html">Товар</a></li>
+          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="cart.html" aria-current="page">Корзина <span class="cart-count" aria-live="polite">0</span></a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заявка</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main" id="main">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a class="breadcrumbs__link" href="index.html">Главная</a>
+      <span class="breadcrumbs__current">Корзина</span>
+    </nav>
+
+    <section class="section cart-page" aria-labelledby="cart-title">
+      <h1 class="section__title" id="cart-title">Корзина</h1>
+      <p class="cart-status" data-cart-status role="status" aria-live="polite"></p>
+      <ul class="cart-items" data-cart-items aria-label="Товары в корзине"></ul>
+
+      <section class="cart-empty" data-cart-empty aria-labelledby="cart-empty-title" hidden>
+        <h2 id="cart-empty-title">Корзина пока пуста</h2>
+        <p>Добавьте товар из каталога, чтобы он появился здесь.</p>
+        <a class="button button--primary" href="catalog.html">Перейти в каталог</a>
+      </section>
+
+      <section class="cart-summary" data-cart-summary aria-label="Итого по корзине" hidden>
+        <p>Количество товаров: <output data-cart-quantity>0</output></p>
+        <p class="cart-summary__total">Итого: <strong data-cart-total>0 руб.</strong></p>
+        <div class="cart-summary__actions">
+          <a class="button button--primary" href="order.html">Оформить заявку</a>
+          <button class="button button--secondary" type="button" data-cart-action="clear">Очистить корзину</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="site-footer__text">&copy; 2026 ShopProject</p>
+    <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
+  </footer>
+
+  <a class="to-top" href="#main" aria-label="Наверх">↑</a>
+</body>
+</html>

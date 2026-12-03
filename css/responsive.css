@@ -1,0 +1,391 @@
+/*
+  Адаптивные стили для контрольной работы №3.
+  Подход: Mobile First.
+  Базовые правила рассчитаны на мобильный экран.
+  Расширения добавляются через min-width медиазапросы.
+*/
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+body {
+  min-width: 0;
+}
+
+.section,
+.hero,
+.info-block,
+.breadcrumbs,
+.catalog-layout {
+  width: min(100% - 32px, var(--container-width, 1100px));
+  margin-inline: auto;
+}
+
+.site-main {
+  width: 100%;
+  margin: 0;
+  min-width: 0;
+}
+
+.section {
+  padding: clamp(20px, 5vw, 40px) 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 1000;
+  padding: 10px 14px;
+  color: #ffffff;
+  background-color: #111111;
+  border-radius: var(--radius-sm, 6px);
+  text-decoration: none;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 16px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary, #0057b8);
+  outline-offset: 3px;
+}
+
+.site-header {
+  position: static;
+}
+
+.site-header__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-sm, 8px);
+  width: min(100% - 32px, var(--container-width, 1100px));
+  padding: var(--space-md, 16px) 0;
+}
+
+.site-nav__list {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  margin-top: var(--space-sm, 8px);
+}
+
+.site-nav__item {
+  margin-bottom: 0;
+}
+
+.site-nav__link {
+  display: block;
+  min-height: 44px;
+  padding: 10px 12px;
+}
+
+.hero {
+  padding: clamp(24px, 6vw, 48px) clamp(16px, 5vw, 40px);
+}
+
+.hero__title {
+  font-size: clamp(28px, 7vw, 48px);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.hero__text,
+.product-card__description,
+.product-detail__description,
+.faq__answer {
+  overflow-wrap: anywhere;
+}
+
+.products-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md, 16px);
+}
+
+.product-card {
+  min-width: 0;
+}
+
+.product-card__actions,
+.product-detail__actions,
+.order-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm, 8px);
+}
+
+.product-card__button {
+  min-height: 44px;
+}
+
+.catalog-layout {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "filters"
+    "products";
+  gap: var(--space-lg, 24px);
+}
+
+.catalog-filters {
+  position: static;
+  max-height: none;
+  overflow: visible;
+}
+
+.catalog-filters__form {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.catalog-filters__input,
+.order-form__input,
+.order-form__select,
+.order-form__textarea {
+  min-height: 44px;
+  max-width: 100%;
+}
+
+.product-detail {
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  padding: var(--space-md, 16px);
+}
+
+.product-detail__media {
+  min-height: 0;
+  padding: var(--space-md, 16px);
+}
+
+.product-detail__image {
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+}
+
+.product-detail__title {
+  font-size: clamp(24px, 6vw, 36px);
+  overflow-wrap: anywhere;
+}
+
+.product-table {
+  min-width: 520px;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-wrapper:focus-visible {
+  outline-offset: 2px;
+}
+
+.order-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-sm, 8px);
+}
+
+.order-form__field {
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.order-form__field--checkbox {
+  grid-column: 1 / -1;
+}
+
+.order-form__textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.order-form__actions {
+  align-items: center;
+}
+
+.order-form__actions .button {
+  min-height: 44px;
+}
+
+.order-dialog {
+  width: min(100% - 32px, 560px);
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+}
+
+.reviews {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.reviews__stars {
+  color: #805000;
+}
+
+.site-footer {
+  width: 100%;
+  margin: 0;
+  padding: var(--space-lg, 24px) 16px;
+}
+
+.to-top {
+  right: 12px;
+  bottom: 12px;
+}
+
+@media (min-width: 640px) {
+  .products-grid,
+  .reviews {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-card__actions .button {
+    flex: 1 1 auto;
+  }
+}
+
+@media (min-width: 768px) {
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+  }
+
+  .site-header__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: var(--space-md, 16px);
+  }
+
+  .site-nav__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--space-xs, 4px);
+    margin: 0;
+  }
+
+  .site-nav__link {
+    padding: 10px 12px;
+  }
+
+  .product-detail {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .order-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .order-form__field--wide,
+  .order-form__actions {
+    grid-column: 1 / -1;
+  }
+
+  .to-top {
+    right: 24px;
+    bottom: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .catalog-layout {
+    grid-template-columns: 260px minmax(0, 1fr);
+    grid-template-areas: "filters products";
+    align-items: start;
+  }
+
+  .catalog-filters {
+    position: sticky;
+    top: 100px;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+  }
+
+  .reviews {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.hero {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hero__title {
+  overflow-wrap: normal;
+}
+
+.hero-spotlight__controls button {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  padding-inline: 8px;
+}
+
+.category-strip {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.site-header__inner {
+  display: flex;
+  flex-direction: column;
+}
+
+.site-nav {
+  min-width: 0;
+}
+
+.site-nav__list {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 4px;
+  margin: 0;
+  overflow: visible;
+}
+
+.site-nav__item {
+  flex: 0 0 auto;
+}
+
+.site-nav__link {
+  min-height: 44px;
+  padding: 10px 11px;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .category-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .site-header__inner {
+    flex-direction: row;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.9fr);
+  }
+}

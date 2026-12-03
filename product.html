@@ -3,11 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Карточка товара учебного интернет-магазина.">
-  <title>Карточка товара — Учебный интернет-магазин</title>
+  <meta name="description" content="Характеристики и наличие товара в магазине ShopProject.">
+  <title>Товар — ShopProject</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/product.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
 
   <header class="site-header">
     <div class="site-header__inner">
@@ -17,7 +22,8 @@
         <ul class="site-nav__list">
           <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
-          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="product.html">Товар</a></li>
+          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="product.html" aria-current="page">Товар</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="cart.html">Корзина <span class="cart-count" aria-live="polite">0</span></a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заявка</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
         </ul>
@@ -25,73 +31,94 @@
     </div>
   </header>
 
-  <main class="site-main">
+  <main class="site-main" id="main">
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a class="breadcrumbs__link" href="index.html">Главная</a>
       <a class="breadcrumbs__link" href="catalog.html">Каталог</a>
-      <span class="breadcrumbs__current">Товар 1</span>
+      <span class="breadcrumbs__current" data-product-breadcrumb>Товар</span>
     </nav>
 
     <section class="section">
-      <article class="product-detail">
+      <p class="product-error" data-product-error role="alert" hidden></p>
+      <article class="product-detail" data-product-detail>
         <div class="product-detail__media">
-          <span class="product-detail__badge">Скидка</span>
-          <img class="product-detail__image" src="images/product1.jpg.png" alt="Товар 1 — фотография товара">
+          <span class="product-detail__badge" data-product-badge hidden>Скидка</span>
+          <img
+            class="product-detail__image"
+            src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?fit=crop&amp;w=700&amp;q=75&amp;fm=webp"
+            alt="Наушники"
+            data-product-image
+            width="800"
+            height="600"
+          >
         </div>
 
         <div class="product-detail__info">
-          <h1 class="product-detail__title">Товар 1</h1>
-          <p class="product-detail__description">Товар 1 — практичный вариант для повседневного использования. Он есть в наличии, а гарантия составляет 12 месяцев. Сейчас действует скидка: цена снижена с 1200 до 1000 рублей. Подробные сведения о товаре собраны в таблице характеристик ниже; если перед заказом останутся вопросы о доставке или комплектации, их можно уточнить при оформлении заявки.</p>
+          <h1 class="product-detail__title" data-product-title>Товар</h1>
+          <p class="product-detail__description" data-product-description></p>
           <p class="product-detail__price">
-            <span class="product-detail__price-old">1200 руб.</span>
-            1000 руб.
+            <span class="product-detail__price-old" data-product-old-price hidden></span>
+            <span data-product-price></span>
           </p>
 
           <div class="product-detail__actions">
-            <a class="button button--primary" href="order.html">Оформить заявку</a>
+            <a class="button button--primary" href="order.html" data-product-order-link>Оформить заявку</a>
+            <button class="button button--secondary" type="button" data-add-to-cart="1">Добавить в корзину</button>
             <a class="button button--secondary" href="catalog.html">Вернуться в каталог</a>
           </div>
+          <p class="product-availability" data-product-availability></p>
+          <p class="cart-status" data-cart-status role="status" aria-live="polite"></p>
         </div>
       </article>
     </section>
 
-    <section class="section">
+    <section class="section" data-product-characteristics>
       <h2 class="section__title">Характеристики товара</h2>
 
-      <table class="product-table">
-        <caption>Таблица характеристик учебного товара</caption>
-        <thead>
-          <tr>
-            <th scope="col">Параметр</th>
-            <th scope="col">Значение</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Категория</td>
-            <td>Учебный товар</td>
-          </tr>
-          <tr>
-            <td>Цена</td>
-            <td>1000 руб.</td>
-          </tr>
-          <tr>
-            <td>Наличие</td>
-            <td>В наличии</td>
-          </tr>
-          <tr>
-            <td>Гарантия</td>
-            <td>12 месяцев</td>
-          </tr>
-          <tr>
-            <td>Производитель</td>
-            <td>Учебный проект</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-wrapper" tabindex="0" role="region" aria-label="Характеристики товара, прокручиваемая таблица">
+        <table class="product-table">
+          <caption>Таблица характеристик учебного товара</caption>
+          <thead>
+            <tr>
+              <th scope="col">Параметр</th>
+              <th scope="col">Значение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Категория</th>
+              <td data-product-category></td>
+            </tr>
+            <tr>
+              <th scope="row">Цена</th>
+              <td data-product-table-price></td>
+            </tr>
+            <tr>
+              <th scope="row">Наличие</th>
+              <td data-product-table-availability></td>
+            </tr>
+            <tr>
+              <th scope="row">Подключение</th>
+              <td data-product-connection></td>
+            </tr>
+            <tr>
+              <th scope="row">Особенности</th>
+              <td data-product-feature></td>
+            </tr>
+            <tr>
+              <th scope="row">Вес</th>
+              <td data-product-weight></td>
+            </tr>
+            <tr>
+              <th scope="row">Питание</th>
+              <td data-product-power></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
-    <section class="section" id="reviews">
+    <section class="section" id="reviews" data-product-reviews>
       <h2 class="section__title">Отзывы покупателей</h2>
       <p class="reviews__average">
         Средняя оценка:
@@ -127,7 +154,7 @@
       </ul>
     </section>
 
-    <section class="section" id="product-faq">
+    <section class="section" id="product-faq" data-product-faq>
       <h2 class="section__title">Вопросы о товаре</h2>
 
       <div class="faq">
@@ -155,11 +182,11 @@
   </main>
 
   <footer class="site-footer">
-    <p class="site-footer__text">&copy; 2026 Учебный проект. Все права защищены.</p>
+    <p class="site-footer__text">&copy; 2026 ShopProject</p>
     <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
   </footer>
 
-  <a class="to-top" href="#" aria-label="Наверх">↑</a>
+  <a class="to-top" href="#main" aria-label="Наверх">↑</a>
 
 </body>
 </html>
